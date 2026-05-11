@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Handling Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            color: #fff;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            color: #00d4ff;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .card h2 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .card p {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* 1. Click Counter */
+        #clickBtn {
+            background: linear-gradient(135deg, #00d4ff, #0077b6);
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        #clickBtn:active {
+            transform: scale(0.95);
+        }
+
+        #clickCount {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00d4ff;
+            margin-top: 10px;
+        }
+
+        /* 2. Color Changer */
+        #colorBox {
+            width: 100%;
+            height: 80px;
+            border-radius: 10px;
+            background: #ff6b6b;
+            transition: background 0.5s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* 3. Input Mirror */
+        #mirrorInput {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        #mirrorInput:focus {
+            border-color: #00d4ff;
+        }
+
+        #mirrorOutput {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 8px;
+            min-height: 40px;
+            word-wrap: break-word;
+            font-style: italic;
+        }
+
+        /* 4. Mouse Tracker */
+        #mouseArea {
+            width: 100%;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            cursor: crosshair;
+        }
+
+        /* 5. Toggle Switch */
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .toggle {
+            width: 60px;
+            height: 30px;
+            background: #555;
+            border-radius: 15px;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.3s;
+        }
+
+        .toggle.active {
+            background: #00d4ff;
+        }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            background: #fff;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s;
+        }
+
+        .toggle.active::after {
+            transform: translateX(30px);
+        }
+
+        #toggleStatus {
+            font-size: 1.1rem;
+        }
+
+        /* 6. Key Press Detector */
+        #keyDisplay {
+            font-size: 2.5rem;
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #keyDisplay span {
+            color: #00d4ff;
+        }
+
+        /* 7. Hover Counter */
+        .hover-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .hover-box {
+            height: 50px;
+            background: rgba(255, 107, 107, 0.3);
+            border-radius: 8px;
+            transition: background 0.3s, transform 0.2s;
+            cursor: pointer;
+        }
+
+        .hover-box:hover {
+            background: rgba(0, 212, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        #hoverCount {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 1.1rem;
+            color: #00d4ff;
+        }
+
+        /* 8. Form Validation */
+        #demoForm {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        #demoForm input {
+            padding: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        #demoForm input:focus {
+            border-color: #00d4ff;
+        }
+
+        #demoForm input.error {
+            border-color: #ff6b6b;
+        }
+
+        #demoForm input.success {
+            border-color: #51cf66;
+        }
+
+        #submitBtn {
+            background: linear-gradient(135deg, #51cf66, #2b8a3e);
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #submitBtn:active {
+            transform: scale(0.97);
+        }
+
+        #formMessage {
+            font-size: 0.9rem;
+            min-height: 20px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Event Handling Demo</h1>
+
+    <div class="container">
+
+        <!-- 1. Click Event -->
+        <div class="card">
+            <h2>1. Click Event</h2>
+            <p>Button par click karo aur counter barhega.</p>
+            <button id="clickBtn">Click Karo!</button>
+            <div id="clickCount">0</div>
+        </div>
+
+        <!-- 2. Double Click Event -->
+        <div class="card">
+            <h2>2. Double Click Event</h2>
+            <p>Box par double click karo, rang badlega.</p>
+            <div id="colorBox">Double Click Karo!</div>
+        </div>
+
+        <!-- 3. Input (keyup) Event -->
+        <div class="card">
+            <h2>3. Input Event (keyup)</h2>
+            <p>Type karo, neeche text dikhega.</p>
+            <input type="text" id="mirrorInput" placeholder="Yahan likho...">
+            <div id="mirrorOutput">Yahan aapka text aayega...</div>
+        </div>
+
+        <!-- 4. Mousemove Event -->
+        <div class="card">
+            <h2>4. Mousemove Event</h2>
+            <p>Mouse is area mein chalao.</p>
+            <div id="mouseArea">Mouse yahan chalao</div>
+        </div>
+
+        <!-- 5. Toggle (Click) Event -->
+        <div class="card">
+            <h2>5. Toggle Switch</h2>
+            <p>Switch ko on/off karo.</p>
+            <div class="toggle-container">
+                <div class="toggle" id="toggleSwitch"></div>
+                <span id="toggleStatus">OFF</span>
+            </div>
+        </div>
+
+        <!-- 6. Keydown Event -->
+        <div class="card">
+            <h2>6. Keydown Event</h2>
+            <p>Koi bhi key dabao, yahan dikhega.</p>
+            <div id="keyDisplay">Koi key dabao...</div>
+        </div>
+
+        <!-- 7. Mouseenter Event -->
+        <div class="card">
+            <h2>7. Hover Counter</h2>
+            <p>Boxes par hover karo, count barhega.</p>
+            <div class="hover-grid">
+                <div class="hover-box"></div>
+                <div class="hover-box"></div>
+                <div class="hover-box"></div>
+                <div class="hover-box"></div>
+                <div class="hover-box"></div>
+                <div class="hover-box"></div>
+            </div>
+            <div id="hoverCount">Hover Count: 0</div>
+        </div>
+
+        <!-- 8. Form Submit Event -->
+        <div class="card">
+            <h2>8. Form Submit Event</h2>
+            <p>Form fill karo aur submit karo.</p>
+            <form id="demoForm">
+                <input type="text" id="nameInput" placeholder="Naam likho">
+                <input type="email" id="emailInput" placeholder="Email likho">
+                <button type="submit" id="submitBtn">Submit Karo</button>
+            </form>
+            <div id="formMessage"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. Click Event - Counter
+        // ==========================================
+        var clickCount = 0;
+        var clickBtn = document.getElementById('clickBtn');
+        var clickDisplay = document.getElementById('clickCount');
+
+        clickBtn.addEventListener('click', function () {
+            clickCount++;
+            clickDisplay.textContent = clickCount;
+        });
+
+        // ==========================================
+        // 2. Double Click Event - Color Changer
+        // ==========================================
+        var colorBox = document.getElementById('colorBox');
+        var colors = ['#ff6b6b', '#51cf66', '#339af0', '#fcc419', '#cc5de8', '#ff922b'];
+        var colorIndex = 0;
+
+        colorBox.addEventListener('dblclick', function () {
+            colorIndex = (colorIndex + 1) % colors.length;
+            colorBox.style.background = colors[colorIndex];
+        });
+
+        // ==========================================
+        // 3. Input (keyup) Event - Text Mirror
+        // ==========================================
+        var mirrorInput = document.getElementById('mirrorInput');
+        var mirrorOutput = document.getElementById('mirrorOutput');
+
+        mirrorInput.addEventListener('keyup', function () {
+            var text = mirrorInput.value;
+            if (text.trim() === '') {
+                mirrorOutput.textContent = 'Yahan aapka text aayega...';
+            } else {
+                mirrorOutput.textContent = text;
+            }
+        });
+
+        // ==========================================
+        // 4. Mousemove Event - Mouse Tracker
+        // ==========================================
+        var mouseArea = document.getElementById('mouseArea');
+
+        mouseArea.addEventListener('mousemove', function (e) {
+            var rect = mouseArea.getBoundingClientRect();
+            var x = Math.round(e.clientX - rect.left);
+            var y = Math.round(e.clientY - rect.top);
+            mouseArea.textContent = 'X: ' + x + ' | Y: ' + y;
+        });
+
+        mouseArea.addEventListener('mouseleave', function () {
+            mouseArea.textContent = 'Mouse yahan chalao';
+        });
+
+        // ==========================================
+        // 5. Toggle Switch - Click Event
+        // ==========================================
+        var toggleSwitch = document.getElementById('toggleSwitch');
+        var toggleStatus = document.getElementById('toggleStatus');
+
+        toggleSwitch.addEventListener('click', function () {
+            toggleSwitch.classList.toggle('active');
+            if (toggleSwitch.classList.contains('active')) {
+                toggleStatus.textContent = 'ON';
+                toggleStatus.style.color = '#00d4ff';
+            } else {
+                toggleStatus.textContent = 'OFF';
+                toggleStatus.style.color = '#fff';
+            }
+        });
+
+        // ==========================================
+        // 6. Keydown Event - Key Press Detector
+        // ==========================================
+        var keyDisplay = document.getElementById('keyDisplay');
+
+        document.addEventListener('keydown', function (e) {
+            keyDisplay.innerHTML = '<span>' + e.key + '</span>';
+        });
+
+        // ==========================================
+        // 7. Mouseenter Event - Hover Counter
+        // ==========================================
+        var hoverBoxes = document.querySelectorAll('.hover-box');
+        var hoverCountDisplay = document.getElementById('hoverCount');
+        var hoverTotal = 0;
+
+        hoverBoxes.forEach(function (box) {
+            box.addEventListener('mouseenter', function () {
+                hoverTotal++;
+                hoverCountDisplay.textContent = 'Hover Count: ' + hoverTotal;
+            });
+        });
+
+        // ==========================================
+        // 8. Form Submit Event - Validation
+        // ==========================================
+        var demoForm = document.getElementById('demoForm');
+        var nameInput = document.getElementById('nameInput');
+        var emailInput = document.getElementById('emailInput');
+        var formMessage = document.getElementById('formMessage');
+
+        demoForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            nameInput.classList.remove('error', 'success');
+            emailInput.classList.remove('error', 'success');
+
+            var name = nameInput.value.trim();
+            var email = emailInput.value.trim();
+            var isValid = true;
+
+            if (name === '') {
+                nameInput.classList.add('error');
+                isValid = false;
+            } else {
+                nameInput.classList.add('success');
+            }
+
+            if (email === '' || email.indexOf('@') === -1) {
+                emailInput.classList.add('error');
+                isValid = false;
+            } else {
+                emailInput.classList.add('success');
+            }
+
+            if (isValid) {
+                formMessage.style.color = '#51cf66';
+                formMessage.textContent = 'Form submit ho gaya! Naam: ' + name + ', Email: ' + email;
+                demoForm.reset();
+                setTimeout(function () {
+                    nameInput.classList.remove('success');
+                    emailInput.classList.remove('success');
+                }, 2000);
+            } else {
+                formMessage.style.color = '#ff6b6b';
+                formMessage.textContent = 'Please sab fields sahi se fill karo!';
+            }
+        });
+    </script>
+
+</body>
+</html>
