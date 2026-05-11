@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Event Handling Examples</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>JavaScript / DOM Event Handling</h1>
+    <p class="subtitle">Interactive examples of every major event-handling technique</p>
+  </header>
+
+  <main>
+    <!-- 1. Click Event -->
+    <section class="card" id="click-section">
+      <h2>1. Click Event</h2>
+      <button id="click-btn">Click Me</button>
+      <p id="click-output" class="output">Click the button above.</p>
+    </section>
+
+    <!-- 2. Double Click -->
+    <section class="card" id="dblclick-section">
+      <h2>2. Double Click Event</h2>
+      <div id="dblclick-box" class="box">Double-click this box</div>
+      <p id="dblclick-output" class="output"></p>
+    </section>
+
+    <!-- 3. Mouse Events (enter / leave / move) -->
+    <section class="card" id="mouse-section">
+      <h2>3. Mouse Events</h2>
+      <div id="mouse-area" class="box large">Move your mouse here</div>
+      <p id="mouse-output" class="output"></p>
+    </section>
+
+    <!-- 4. Keyboard Events -->
+    <section class="card" id="keyboard-section">
+      <h2>4. Keyboard Events</h2>
+      <input type="text" id="key-input" placeholder="Type something..." />
+      <p id="key-output" class="output"></p>
+    </section>
+
+    <!-- 5. Form / Input Events -->
+    <section class="card" id="form-section">
+      <h2>5. Form &amp; Input Events</h2>
+      <form id="demo-form">
+        <label for="name-input">Name:</label>
+        <input type="text" id="name-input" required />
+        <label for="color-select">Favorite color:</label>
+        <select id="color-select">
+          <option value="">-- pick --</option>
+          <option value="red">Red</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+        </select>
+        <button type="submit">Submit</button>
+      </form>
+      <p id="form-output" class="output"></p>
+    </section>
+
+    <!-- 6. Focus / Blur -->
+    <section class="card" id="focus-section">
+      <h2>6. Focus &amp; Blur Events</h2>
+      <input type="text" id="focus-input" placeholder="Click in / out of this field" />
+      <p id="focus-output" class="output"></p>
+    </section>
+
+    <!-- 7. Event Delegation -->
+    <section class="card" id="delegation-section">
+      <h2>7. Event Delegation</h2>
+      <ul id="todo-list">
+        <li>Buy groceries</li>
+        <li>Read a book</li>
+        <li>Go for a walk</li>
+      </ul>
+      <button id="add-todo-btn">+ Add Item</button>
+      <p id="delegation-output" class="output">Click any item to toggle it.</p>
+    </section>
+
+    <!-- 8. Drag and Drop -->
+    <section class="card" id="drag-section">
+      <h2>8. Drag &amp; Drop</h2>
+      <div id="drag-source" class="box" draggable="true">Drag me</div>
+      <div id="drop-target" class="box large">Drop here</div>
+      <p id="drag-output" class="output"></p>
+    </section>
+
+    <!-- 9. Scroll Event -->
+    <section class="card" id="scroll-section">
+      <h2>9. Scroll Event</h2>
+      <div id="scroll-box" class="scroll-container">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Repeat: Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </div>
+      <p id="scroll-output" class="output"></p>
+    </section>
+
+    <!-- 10. Custom Events -->
+    <section class="card" id="custom-section">
+      <h2>10. Custom Events</h2>
+      <button id="dispatch-btn">Dispatch Custom Event</button>
+      <p id="custom-output" class="output"></p>
+    </section>
+
+    <!-- 11. Event Propagation (Capturing & Bubbling) -->
+    <section class="card" id="propagation-section">
+      <h2>11. Event Propagation</h2>
+      <div id="outer-box" class="box nested-outer">
+        Outer
+        <div id="inner-box" class="box nested-inner">Inner (click me)</div>
+      </div>
+      <p id="propagation-output" class="output"></p>
+    </section>
+
+    <!-- 12. Once & Passive Options -->
+    <section class="card" id="options-section">
+      <h2>12. Listener Options (once)</h2>
+      <button id="once-btn">I only work once</button>
+      <p id="options-output" class="output"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>JavaScript Event Handling Demo &mdash; <span id="year"></span></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
